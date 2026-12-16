@@ -140,7 +140,7 @@ footer{margin-top:22px;font-size:13px;color:var(--soft)}
   .no-gl main section{padding-top:96px}
 }
 @media (max-width:420px){.count{display:none}}
-@media (max-width:360px){.store{padding:8px 16px 8px 12px;gap:10px}.store b{font-size:24px}.logo{font-size:24px}.btn{font-size:20px;padding:0 16px}.title img{width:52px;height:52px}}
+@media (max-width:360px){.mail{font-size:22px}.store{padding:8px 16px 8px 12px;gap:10px}.store b{font-size:24px}.logo{font-size:24px}.btn{font-size:20px;padding:0 16px}.title img{width:52px;height:52px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.store{transition:none}.store,.store::after{animation:none}}
 </style>
 </head>
@@ -221,7 +221,8 @@ footer{margin-top:22px;font-size:13px;color:var(--soft)}
   <section id="studio" data-portal="3" aria-labelledby="studio-h">
     <div class="kinetic px" aria-hidden="true"><span>SAY <b>HELLO</b> · SAY <b>HELLO</b> · SAY <b>HELLO</b> ·</span></div>
     <div class="box">
-      <p class="k px" style="color:var(--y)">The studio</p>
+      <img class="fallback-art" src="/img/shaumnegames-icon.png" width="192" height="192" alt="ShaumneGames logo: a smiling little robot with a gold crown, waving" style="max-width:192px;image-rendering:auto" loading="lazy">
+      <p class="k px">The studio</p>
       <h2 id="studio-h">ShaumneGames</h2>
       <p class="lead">A one-person indie studio making story and idle games for phones.</p>
       <p class="lead" style="margin-top:18px">Questions, press or support:</p>
@@ -246,7 +247,7 @@ precision highp float;
 precision mediump float;
 #endif
 uniform vec2 R; uniform float T; uniform vec2 M; uniform float MV; uniform float P;
-uniform sampler2D A; uniform sampler2D B; uniform sampler2D C; uniform vec2 AS; uniform vec2 CS; uniform float MOB;
+uniform sampler2D A; uniform sampler2D B; uniform sampler2D C; uniform sampler2D D; uniform vec2 AS; uniform vec2 CS; uniform float MOB;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<OCT;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
@@ -263,7 +264,7 @@ void main(){
   vec3 cA=mix(vec3(.05,.02,.12),vec3(.36,.12,.6),f);
   vec3 hi=mix(vec3(.37,.94,.54),vec3(.27,.88,.94),smoothstep(0.,1.,sec));
   hi=mix(hi,vec3(1.,.38,.26),smoothstep(1.,2.,sec));
-  hi=mix(hi,vec3(1.,.82,.48),smoothstep(2.,3.,sec));
+  hi=mix(hi,vec3(.37,.94,.54),smoothstep(2.,3.,sec));
   vec3 col=cA+hi*pow(r.x*r.y,3.)*2.4+vec3(.6,.2,.8)*pow(q.y,6.)*.5;
   float rad=MOB>1.5?min(.2,asp*.36):(MOB>.5?min(.27,asp*.42):.36);
   vec2 c=MOB>.5?vec2(0.,.5-rad-.075):vec2(asp*.24,.02);
@@ -283,10 +284,8 @@ void main(){
   float nz=fbm(pu*6.+T*.2);
   float s1=step(nz,k1*1.15-.05), s2=step(nz,k2*1.15-.05), s3=step(nz,k3*1.15-.05);
   vec3 inside=mix(ca.rgb,cb.rgb,s1);
-  vec2 pq=(floor(pu*72.)+.5)/72.-.5; float lr=length(pq)+.001, an=atan(pq.y,pq.x);
-  float tun=pow(.5+.5*sin(log(lr)*14.-T*2.4),10.);
-  float spk=pow(.5+.5*sin(an*12.+log(lr)*6.-T*.8),16.);
-  vec3 studio=vec3(.05,.025,.1)+hi*(tun*.9+spk*.35)*smoothstep(.0,.25,lr)+vec3(1.)*step(.985,h(floor(pq*72.)+floor(T*2.)))*.6;
+  vec2 lu=(pu-.5)*.88+.5+vec2(sin(T*.7)*.004,sin(T*1.3)*.008);
+  vec3 studio=texture2D(D,vec2(lu.x,1.-lu.y)).rgb;
   inside=mix(inside,cc.rgb,s2);
   inside=mix(inside,studio,s3);
   float e1=(1.-step(.06,abs(nz-(k1*1.15-.05))))*step(.001,k1)*step(k1,.999);
@@ -334,13 +333,13 @@ void main(){
   gl.useProgram(pr);
   var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  var U={};['R','T','M','MV','P','A','B','C','AS','CS','MOB'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k);});
+  var U={};['R','T','M','MV','P','A','B','C','D','AS','CS','MOB'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k);});
   function tex(unit,src,nearest){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([12,6,24,255]));
     function params(){var f=nearest?gl.NEAREST:gl.LINEAR;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);}
     params();var im=new Image();im.onload=function(){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);params();if(reduce)draw(10);};im.src=src;}
-  tex(0,'/img/ctf-keyart.png',true);tex(1,'/img/sci-icon.png',false);tex(2,'/img/tbk-keyart.png',true);
-  gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform1i(U.C,2);gl.uniform2f(U.CS,512,250);gl.uniform2f(U.AS,264,112);
+  tex(0,'/img/ctf-keyart.png',true);tex(1,'/img/sci-icon.png',false);tex(2,'/img/tbk-keyart.png',true);tex(3,'/img/shaumnegames-logo.png',false);
+  gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform1i(U.C,2);gl.uniform1i(U.D,3);gl.uniform2f(U.CS,512,250);gl.uniform2f(U.AS,264,112);
   // render scale adapts to the device: starts modest on phones and drops if frames are slow
   var scale=Math.min(devicePixelRatio||1,mobile?1:1.25);
   function rs(){cv.width=Math.round(innerWidth*scale);cv.height=Math.round(innerHeight*scale);gl.viewport(0,0,cv.width,cv.height);}
