@@ -143,12 +143,13 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 @keyframes rise{0%{opacity:0;transform:translate3d(0,0,0)}15%{opacity:.9}50%{transform:translate3d(18px,-140px,0)}85%{opacity:.7}100%{opacity:0;transform:translate3d(-10px,-300px,0)}}
 @keyframes rise2{0%{opacity:0;transform:translate3d(0,0,0)}20%{opacity:.8}55%{transform:translate3d(-22px,-120px,0)}80%{opacity:.6}100%{opacity:0;transform:translate3d(12px,-240px,0)}}
 @keyframes hover{from{transform:translateY(0)}to{transform:translateY(-6px)}}
-.stores{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
-.stores li{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px 6px 12px;border-radius:14px;background:rgba(10,9,32,.6);box-shadow:inset 0 0 0 1px var(--line)}
-.stores svg{width:24px;height:24px;flex:none}
+.stores{container-type:inline-size;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none;max-width:500px;width:100%}
+.stores li{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-width:0;min-height:64px;padding:8px 14px;border-radius:14px;background:rgba(10,9,32,.6);box-shadow:inset 0 0 0 1px var(--line)}
+.stores svg{width:28px;height:28px;flex:none}
 .stores span{display:flex;flex-direction:column;line-height:1.15}
-.stores small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.stores b{font-size:17px;font-weight:600}
+.stores small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.stores b{font-size:24px;line-height:1.05;font-weight:600;white-space:nowrap}
+@container (max-width:439px){.stores li{grid-column:1/-1;justify-content:center}}
 .free{font-size:14px;color:var(--soft);margin:12px 0 0}
 
 /* sections */
@@ -201,7 +202,6 @@ footer a{color:var(--soft)}
 @media (max-width:440px){.home span{display:none}}
 @media (max-width:360px){
   .top nav a{padding:0 6px;font-size:14px}
-  .stores li{padding:6px 12px 6px 10px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary::before{transition:none}
   .scene *,.shots li{animation:none!important}.amb,.t-crane,.slash,.d2{display:none}
