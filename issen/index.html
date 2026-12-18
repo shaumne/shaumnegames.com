@@ -40,7 +40,7 @@ a:hover{color:#ffd978}
 .skip{position:absolute;left:-999px;top:8px;z-index:30;background:var(--gold);color:#1a1200;padding:8px 12px}
 .skip:focus{left:8px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+header.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 0 8px}
 .home{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:.04em}
 .home img{width:32px;height:32px;border-radius:8px}
 .top nav{display:flex;flex-wrap:nowrap;gap:0 2px;white-space:nowrap}
@@ -106,6 +106,21 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .snd .on,.snd[aria-pressed="true"] .off{display:none}
 .snd[aria-pressed="true"] .on{display:inline}
 .snd.wait svg{opacity:.5}
+
+/* full-bleed living world: the scene fills the whole first screen behind the text */
+.hero{min-height:calc(100svh - 64px)}
+.hero-art{position:absolute!important;top:-64px;bottom:0;left:0;right:0;margin:0 0 0 calc(50% - 50vw)!important;width:100vw;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;z-index:-1;background:#0d0b2a!important}
+.hero-art .scene{container-type:size}
+.hero-art .frame{--W:max(104cqw,calc(104cqh * 16 / 9));inset:auto;width:var(--W);height:calc(var(--W) * 9 / 16);left:min(-2cqw,calc(62cqw - var(--W) * .47));top:calc(50cqh - var(--W) * 9 / 32)}
+.hero-art::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(10,8,32,.88) 0%,rgba(10,8,32,.72) 34%,rgba(10,8,32,.18) 62%,rgba(10,8,32,0) 80%),linear-gradient(0deg,var(--bg-fade,#1c1650) 0%,rgba(28,22,80,0) 22%)}
+.hero-art .snd{bottom:20px;right:max(20px,env(safe-area-inset-right));z-index:3}
+@media (max-width:899px){
+  .hero{min-height:auto;padding-top:42vh}
+  .hero-art::after{background:linear-gradient(180deg,rgba(10,8,32,0) 0,rgba(10,8,32,0) 30svh,rgba(10,8,32,.75) 44svh,rgb(10,8,32) 50svh,rgb(10,8,32) 100%)}
+  .hero-art{background:rgb(10,8,32)!important}
+  .hero-art .frame{--W:max(104cqw,calc(50svh * 16 / 9));top:0;left:calc(50cqw - var(--W) * .48)}
+  .hero-art .snd{top:calc(42vh - 60px);bottom:auto}
+}
 /* ambient fireflies behind hero and game sections */
 .hero,#about{isolation:isolate}
 #about{position:relative}
