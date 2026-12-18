@@ -370,7 +370,8 @@ void main(){
   gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform1i(U.C,2);gl.uniform1i(U.D,3);gl.uniform1i(U.E,4);gl.uniform2f(U.CS,512,250);gl.uniform2f(U.AS,264,112);
 
   // ISSEN's stage: the /issen/ page's Lantern Lake layers drawn into a small square canvas and fed to sampler E while the portal shows ISSEN
-  var iss=(function(){
+  // ISSEN shows its app icon in the portal (owner, 2026-12-18); the living-lake renderer below stays off
+  var iss=false&&(function(){
     var S=mobile?384:512,k=S/529,X0=190,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d');if(!x)return null;
     var bg=document.createElement('canvas');bg.width=bg.height=S;var bx=bg.getContext('2d');
     var L={},names=['sky','fuji','village','lake','dashes','samurai','lantern','toro','crane'],n=0,o={ready:false,fl:0};
